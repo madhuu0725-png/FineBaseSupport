@@ -1,22 +1,30 @@
-from functools import lru_cache
-
-from sentence_transformers import SentenceTransformer
-
+import httpx
 from app.config import settings
 
+GEMINI_EMBED_URL = "https://googleapis.com"
 
-@lru_cache(maxsize=1)
-def get_embedding_model() -> SentenceTransformer:
-    return SentenceTransformer(settings.embedding_model)
+
+def _call_gemini_embed(text: str, task_type: str) -> list[float]:
+    if not settings.llm_api_key:
+        raise ValueError("LLM_API_KEY is missing in environment variables.")
+
+    payload = {
+        "model": "models/text-embedding-004",
+        "content": {"parts": [{"text": text}]},
+        "taskType": task_type,
+    }
+    response = httpx.post(
+        f"{GEMINI_EMBED_URL}?key={settings.llm_api_key}",
+        json=payload,
+        timeout=30.0,
+    )
+    response.raise_for_status()
+    return response.json()["embedding"]["values"]
 
 
 def embed_texts(texts: list[str]) -> list[list[float]]:
-    model = get_embedding_model()
-    vectors = model.encode(texts, normalize_embeddings=True, show_progress_bar=False)
-    return [vector.tolist() for vector in vectors]
+    return [_call_gemini_embed(text, "RETRIEVAL_DOCUMENT") for text in texts]
 
 
 def embed_query(text: str) -> list[float]:
-    model = get_embedding_model()
-    vector = model.encode(text, normalize_embeddings=True, show_progress_bar=False)
-    return vector.tolist()
+    return _call_gemini_embed(text, "RETRIEVAL_QUERY")
