@@ -1,0 +1,106 @@
+[
+  {
+    "question": "What is the minimum FD deposit?",
+    "expected_answer": "Actual value must be verified from sample_1.pdf",
+    "expected_source": "sample_1.pdf",
+    "expected_section": "Fixed Deposit Tenures",
+    "important_values": ["₹1,000"],
+    "type": "direct_factual"
+  },
+  {
+    "question": "What is the 1-year FD interest rate for regular customers?",
+    "expected_answer": "Actual value must be verified from sample_1.pdf",
+    "expected_source": "sample_1.pdf",
+    "expected_section": "Interest Rate Mechanics",
+    "important_values": ["7.50% p.a.", "1 year to less than 2 years"],
+    "type": "numerical"
+  },
+  {
+    "question": "What is the 1-year FD interest rate for senior citizens?",
+    "expected_answer": "Actual value must be verified from sample_1.pdf",
+    "expected_source": "sample_1.pdf",
+    "expected_section": "Interest Rate Mechanics",
+    "important_values": ["8.00% p.a.", "60 years and above"],
+    "type": "comparison"
+  },
+  {
+    "question": "What is the UPI limit after resetting my PIN?",
+    "expected_answer": "Actual value must be verified from sample_2.pdf",
+    "expected_source": "sample_2.pdf",
+    "expected_section": "UPI Limits",
+    "important_values": ["₹5,000", "24 hours"],
+    "type": "conditional"
+  },
+  {
+    "question": "How long does UPI auto-reversal take?",
+    "expected_answer": "Actual value must be verified from sample_2.pdf",
+    "expected_source": "sample_2.pdf",
+    "expected_section": "Failed Transactions",
+    "important_values": [],
+    "type": "paraphrased"
+  },
+  {
+    "question": "What is the Neo credit card cashback?",
+    "expected_answer": "Actual value must be verified from sample_3.pdf",
+    "expected_source": "sample_3.pdf",
+    "expected_section": "Credit Card Benefits",
+    "important_values": ["1%", "eligible retail transactions"],
+    "type": "numerical"
+  },
+  {
+    "question": "What are the Neo credit card annual fees?",
+    "expected_answer": "Actual value must be verified from sample_3.pdf",
+    "expected_source": "sample_3.pdf",
+    "expected_section": "Card Fees",
+    "important_values": [],
+    "type": "direct_factual"
+  },
+  {
+    "question": "Is the FinBase savings account zero balance?",
+    "expected_answer": "Actual value must be verified from sample_4.pdf",
+    "expected_source": "sample_4.pdf",
+    "expected_section": "Savings Account Types",
+    "important_values": [],
+    "type": "direct_factual"
+  },
+  {
+    "question": "What is the FinBase savings account interest rate?",
+    "expected_answer": "Actual value must be verified from sample_4.pdf",
+    "expected_source": "sample_4.pdf",
+    "expected_section": "Interest Slabs",
+    "important_values": [],
+    "type": "numerical"
+  },
+  {
+    "question": "What is the personal loan foreclosure charge?",
+    "expected_answer": "Actual value must be verified from sample_5.pdf",
+    "expected_source": "sample_5.pdf",
+    "expected_section": "Master Schedule of Personal Loan Fees",
+    "important_values": ["3%", "24 months", "18% GST"],
+    "type": "conditional"
+  },
+  {
+    "question": "What documents are accepted for KYC?",
+    "expected_answer": "Actual value must be verified from sample_6.pdf",
+    "expected_source": "sample_6.pdf",
+    "expected_section": "Accepted Documents",
+    "important_values": [],
+    "type": "direct_factual"
+  },
+  {
+    "question": "What are the requirements for Video KYC?",
+    "expected_answer": "Actual value must be verified from sample_6.pdf",
+    "expected_source": "sample_6.pdf",
+    "expected_section": "Video KYC",
+    "important_values": [],
+    "type": "multi_condition"
+  },
+  {
+    "question": "Does FinBase offer a 30-year home loan?",
+    "expected_answer": "Abstain because the supplied knowledge base is not a home-loan policy",
+    "expected_source": null,
+    "expected_section": null,
+    "important_values": [],
+    "type": "unanswerable"
+  }
+]
